@@ -1,275 +1,349 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نوبت نوشیدنی</title>
+  <meta name="theme-color" content="#101827">
+  <title>DrinkDuty — Daily Drink Rotation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: rgba(20, 31, 49, 0.88);
+      --panel-soft: #17243a;
+      --border: rgba(160, 181, 210, 0.14);
+      --text: #f4f7fb;
+      --muted: #9aa9bd;
+      --accent: #8ee3c0;
+      --accent-dark: #193e38;
+      --blue: #8ab8ff;
+    }
+
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      padding: 32px 16px;
-      background: #f4f1eb;
-      color: #292929;
-      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(69, 119, 174, .20), transparent 34rem),
+        radial-gradient(ellipse at 90% 35%, rgba(66, 157, 129, .13), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
     }
 
-    .container {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
+    .shell { width: 100%; max-width: 760px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
     }
 
-    header {
-      margin-bottom: 24px;
-      text-align: center;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Outfit", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.4px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(142, 227, 192, .25);
+      border-radius: 13px;
+      background: rgba(142, 227, 192, .10);
+      color: var(--accent);
+      font-size: 21px;
+    }
+
+    .date-pill {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .intro { margin-bottom: 22px; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 700;
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(30px, 6vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -1.4px;
     }
 
     .subtitle {
-      margin: 0;
-      color: #777;
+      margin: 12px 0 0;
+      color: var(--muted);
       font-size: 14px;
+      line-height: 1.7;
     }
 
-    .card {
-      margin-bottom: 18px;
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid rgba(142, 227, 192, .22);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(142, 227, 192, .13), transparent 18rem),
+        linear-gradient(135deg, rgba(27, 53, 64, .96), rgba(19, 34, 53, .98));
+      box-shadow: 0 22px 70px rgba(0, 0, 0, .22);
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #b8d9d0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(142, 227, 192, .7);
+    }
+
+    .person-name {
+      margin: 24px 0 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(32px, 7vw, 50px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-caption { margin: 0; color: #a9bacb; font-size: 14px; }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 30px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(210, 231, 239, .13);
+    }
+
+    .next-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #91a6b8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .next-name { color: #e4f2ed; font-size: 15px; font-weight: 600; }
+    .cup { font-size: 30px; opacity: .9; }
+
+    .roster-card {
+      margin-top: 18px;
       padding: 24px;
-      border: 1px solid #ded8ce;
-      border-radius: 10px;
-      background: #fff;
-      box-shadow: 0 3px 12px rgba(40, 30, 20, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
     }
 
-    .today-card {
-      text-align: center;
-      background: #fffdf8;
-      border-color: #d8c8a8;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: #88734f;
-      font-size: 14px;
-    }
-
-    .today-name {
-      margin: 0;
-      color: #473b2a;
-      font-size: 34px;
-      line-height: 1.5;
-    }
-
-    .today-description {
-      margin: 10px 0 0;
-      color: #777;
-      font-size: 14px;
-    }
-
-    .next-person {
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #e9e2d7;
-      color: #666;
-      font-size: 14px;
+      margin-bottom: 17px;
     }
 
-    .next-person strong {
-      color: #333;
-      font-size: 15px;
+    h2 {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
     }
 
-    .section-title {
-      margin: 0 0 16px;
-      font-size: 18px;
+    .count {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
     }
 
-    .add-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 12px 13px;
-      border: 1px solid #d7d1c8;
-      border-radius: 6px;
-      outline: none;
-      background: #fff;
-      color: #292929;
-      font: inherit;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: #9b835d;
-      box-shadow: 0 0 0 3px rgba(155, 131, 93, 0.12);
-    }
-
-    button {
-      padding: 11px 17px;
-      border: 1px solid #756044;
-      border-radius: 6px;
-      background: #756044;
-      color: #fff;
-      cursor: pointer;
-      font: inherit;
-      font-size: 14px;
-      transition: background 0.15s ease;
-    }
-
-    button:hover { background: #5f4d36; }
-
-    button:focus-visible {
-      outline: 3px solid rgba(117, 96, 68, 0.3);
-      outline-offset: 2px;
-    }
-
-    .people-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .roster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .person-item {
+    .roster-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 12px;
-      border: 1px solid #eee9e1;
-      border-radius: 6px;
-      background: #fdfcf9;
+      gap: 11px;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .035);
+      color: #c5d0df;
+      font-size: 13px;
+      transition: background .2s ease, border-color .2s ease;
     }
 
-    .person-name {
-      overflow-wrap: anywhere;
-      font-size: 14px;
+    .roster-item.active {
+      border-color: rgba(142, 227, 192, .28);
+      background: rgba(142, 227, 192, .09);
+      color: #eafff5;
     }
 
-    .remove-button {
-      flex: 0 0 auto;
-      padding: 6px 10px;
-      border-color: #d9bcbc;
-      background: #fff;
-      color: #a34b4b;
-      font-size: 12px;
+    .number {
+      display: grid;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .06);
+      color: #93a5ba;
+      font-size: 10px;
+      font-weight: 700;
     }
 
-    .remove-button:hover {
-      background: #fbefef;
+    .active .number {
+      background: var(--accent);
+      color: #10251f;
     }
 
-    .empty-message {
-      margin: 0;
-      color: #888;
-      font-size: 14px;
-      line-height: 1.9;
+    .name { overflow-wrap: anywhere; }
+    .today-tag {
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .footer {
-      margin-top: 22px;
-      color: #888;
+      margin: 18px 0 0;
+      color: #718197;
+      font-size: 11px;
+      line-height: 1.7;
       text-align: center;
-      font-size: 12px;
-      line-height: 1.8;
     }
 
-    @media (max-width: 480px) {
-      body { padding: 24px 12px; }
-      .card { padding: 19px; }
-      h1 { font-size: 24px; }
-      .today-name { font-size: 29px; }
-      .add-form { flex-direction: column; }
-      .add-form button { width: 100%; }
+    @media (max-width: 560px) {
+      body { padding: 28px 14px; }
+      .topbar { margin-bottom: 28px; }
+      .hero { padding: 24px 20px; }
+      .roster-card { padding: 19px; }
+      .roster { grid-template-columns: 1fr; }
+      .date-pill { font-size: 10px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>نوبت نوشیدنی</h1>
-      <p class="subtitle">هر روز یک نفر مسئول تهیه نوشیدنی است!</p>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>DrinkDuty</span>
+      </div>
+      <div class="date-pill" id="current-date">Today</div>
     </header>
 
-    <section class="card today-card" aria-live="polite">
-      <p class="eyebrow" id="today-date">مسئول نوشیدنی امروز</p>
-      <h2 class="today-name" id="today-name">—</h2>
-      <p class="today-description" id="today-description">
-        نوبت این شخص است که امروز نوشیدنی تهیه کند.
-      </p>
+    <section class="intro">
+      <p class="eyebrow">The daily rotation</p>
+      <h1>Who's bringing the drinks?</h1>
+      <p class="subtitle">One person, one day, one very important responsibility.</p>
+    </section>
 
-      <div class="next-person">
-        <span>نفر بعدی</span>
-        <strong id="next-name">—</strong>
+    <section class="hero" aria-live="polite">
+      <div class="hero-label">
+        <span class="live-dot"></span>
+        TODAY'S DRINK DUTY
+      </div>
+      <h2 class="person-name" id="today-person">—</h2>
+      <p class="hero-caption">You're on drink duty today. Don't let the team down.</p>
+
+      <div class="hero-bottom">
+        <div>
+          <span class="next-label">Up next</span>
+          <span class="next-name" id="next-person">—</span>
+        </div>
+        <span class="cup" aria-hidden="true">🥤</span>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">افزودن افراد</h2>
-      <form class="add-form" id="add-form">
-        <input
-          id="person-input"
-          type="text"
-          placeholder="نام شخص را وارد کنید..."
-          maxlength="50"
-          autocomplete="off"
-          aria-label="نام شخص"
-        >
-        <button type="submit">افزودن</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2 class="section-title">لیست افراد</h2>
-      <ul class="people-list" id="people-list"></ul>
-      <p class="empty-message" id="empty-message" hidden>
-        هنوز کسی به لیست اضافه نشده است. نام افراد را از قسمت بالا وارد کنید.
-      </p>
+    <section class="roster-card">
+      <div class="section-head">
+        <h2>The rotation list</h2>
+        <span class="count" id="people-count">11 PEOPLE</span>
+      </div>
+      <ol class="roster" id="roster"></ol>
     </section>
 
     <p class="footer">
-      اطلاعات برنامه در همین مرورگر ذخیره می‌شود و با بستن صفحه از بین نمی‌رود.
+      The daily turn is saved in this browser and updates automatically each day.
     </p>
   </main>
 
   <script>
-    const STORAGE_KEY = "drink-turn-app";
+    // Edit this list whenever you want to change the rotation.
+    const PEOPLE = [
+      "Ali Ahmadi Moghadam",
+      "Sina Afzali",
+      "Maryam Zim",
+      "Narges Karimian",
+      "Mohammad Fouad Soleimani",
+      "Mehdi Ghaeni",
+      "Amir Reza Abbasian",
+      "Mahdiar Rezaei",
+      "Mobin Malaei",
+      "Mozhgan Kabaki",
+      "Mohammad Amin Badiran"
+    ];
 
-    const elements = {
-      form: document.getElementById("add-form"),
-      input: document.getElementById("person-input"),
-      list: document.getElementById("people-list"),
-      emptyMessage: document.getElementById("empty-message"),
-      todayDate: document.getElementById("today-date"),
-      todayName: document.getElementById("today-name"),
-      todayDescription: document.getElementById("today-description"),
-      nextName: document.getElementById("next-name")
-    };
+    const STORAGE_KEY = "drink-duty-state";
 
-    function getLocalDateKey(date = new Date()) {
+    function localDateKey(date = new Date()) {
       const year = date.getFullYear();
       const month = String(date.getMonth() + 1).padStart(2, "0");
       const day = String(date.getDate()).padStart(2, "0");
       return `${year}-${month}-${day}`;
     }
 
-    function dateToUtcDay(dateKey) {
+    function dayNumber(dateKey) {
       const [year, month, day] = dateKey.split("-").map(Number);
       return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
     }
@@ -277,30 +351,18 @@
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-        if (
-          saved &&
-          Array.isArray(saved.people) &&
-          typeof saved.lastDate === "string" &&
-          Number.isInteger(saved.currentIndex)
-        ) {
+        if (saved && Number.isInteger(saved.currentIndex) &&
+            typeof saved.lastDate === "string") {
           return {
-            people: saved.people.filter(
-              name => typeof name === "string" && name.trim()
-            ),
             currentIndex: saved.currentIndex,
             lastDate: saved.lastDate
           };
         }
       } catch (error) {
-        console.warn("Could not read saved data:", error);
+        console.warn("Could not load saved rotation:", error);
       }
 
-      return {
-        people: [],
-        currentIndex: 0,
-        lastDate: getLocalDateKey()
-      };
+      return { currentIndex: 0, lastDate: localDateKey() };
     }
 
     let state = loadState();
@@ -309,124 +371,75 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function updateDay() {
-      const today = getLocalDateKey();
-      const elapsedDays = dateToUtcDay(today) - dateToUtcDay(state.lastDate);
+    function syncDay() {
+      const today = localDateKey();
+      const elapsedDays = dayNumber(today) - dayNumber(state.lastDate);
 
       if (elapsedDays > 0) {
         state.currentIndex += elapsedDays;
         state.lastDate = today;
-        saveState();
       }
 
-      if (state.people.length > 0) {
-        state.currentIndex %= state.people.length;
-      } else {
-        state.currentIndex = 0;
-      }
-    }
-
-    function render() {
-      updateDay();
-
-      const people = state.people;
-      const hasPeople = people.length > 0;
-
-      elements.todayDate.textContent = new Intl.DateTimeFormat("fa-IR", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-      }).format(new Date());
-
-      elements.todayName.textContent = hasPeople
-        ? `آقای ${people[state.currentIndex]}`
-        : "هنوز کسی ثبت نشده";
-
-      elements.todayDescription.textContent = hasPeople
-        ? "امروز نوبت این شخص است که نوشیدنی تهیه کند."
-        : "برای شروع، افراد را به لیست اضافه کنید.";
-
-      elements.nextName.textContent = hasPeople
-        ? `آقای ${people[(state.currentIndex + 1) % people.length]}`
-        : "—";
-
-      elements.list.innerHTML = "";
-      elements.emptyMessage.hidden = hasPeople;
-
-      people.forEach((person, index) => {
-        const item = document.createElement("li");
-        item.className = "person-item";
-
-        const name = document.createElement("span");
-        name.className = "person-name";
-        name.textContent = `${index + 1}. ${person}`;
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "remove-button";
-        removeButton.textContent = "حذف";
-        removeButton.setAttribute("aria-label", `حذف ${person}`);
-        removeButton.addEventListener("click", () => removePerson(index));
-
-        item.append(name, removeButton);
-        elements.list.appendChild(item);
-      });
+      state.currentIndex =
+        ((state.currentIndex % PEOPLE.length) + PEOPLE.length) % PEOPLE.length;
 
       saveState();
     }
 
-    function addPerson(name) {
-      const normalizedName = name.trim();
+    function render() {
+      syncDay();
 
-      if (!normalizedName) return;
+      const todayPerson = PEOPLE[state.currentIndex];
+      const nextPerson = PEOPLE[(state.currentIndex + 1) % PEOPLE.length];
 
-      if (state.people.some(
-        person => person.toLocaleLowerCase() === normalizedName.toLocaleLowerCase()
-      )) {
-        alert("این شخص قبلاً به لیست اضافه شده است.");
-        return;
-      }
+      document.getElementById("current-date").textContent =
+        new Intl.DateTimeFormat("en-US", {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        }).format(new Date());
 
-      state.people.push(normalizedName);
-      render();
+      document.getElementById("today-person").textContent = todayPerson;
+      document.getElementById("next-person").textContent = nextPerson;
+      document.getElementById("people-count").textContent =
+        `${PEOPLE.length} PEOPLE`;
+
+      const roster = document.getElementById("roster");
+      roster.replaceChildren();
+
+      PEOPLE.forEach((person, index) => {
+        const item = document.createElement("li");
+        item.className = "roster-item";
+        if (index === state.currentIndex) item.classList.add("active");
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = person;
+
+        item.append(number, name);
+
+        if (index === state.currentIndex) {
+          const tag = document.createElement("span");
+          tag.className = "today-tag";
+          tag.textContent = "TODAY";
+          item.appendChild(tag);
+        }
+
+        roster.appendChild(item);
+      });
     }
-
-    function removePerson(index) {
-      const removedName = state.people[index];
-
-      if (!confirm(`آیا از حذف «${removedName}» مطمئن هستید؟`)) {
-        return;
-      }
-
-      state.people.splice(index, 1);
-
-      if (state.people.length === 0) {
-        state.currentIndex = 0;
-      } else if (index < state.currentIndex) {
-        state.currentIndex--;
-      } else if (state.currentIndex >= state.people.length) {
-        state.currentIndex = 0;
-      }
-
-      render();
-    }
-
-    elements.form.addEventListener("submit", event => {
-      event.preventDefault();
-      addPerson(elements.input.value);
-      elements.input.value = "";
-      elements.input.focus();
-    });
-
-    // Refresh the displayed turn if the page stays open across midnight.
-    setInterval(() => {
-      if (getLocalDateKey() !== state.lastDate) {
-        render();
-      }
-    }, 60 * 1000);
 
     render();
+
+    // If the page remains open overnight, update the assigned person after midnight.
+    setInterval(() => {
+      if (localDateKey() !== state.lastDate) render();
+    }, 60 * 1000);
   </script>
 </body>
 </html>
