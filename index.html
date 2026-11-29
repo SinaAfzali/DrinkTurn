@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نوبت نوشیدنی</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      background: #f4f1eb;
+      color: #292929;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .card {
+      margin-bottom: 18px;
+      padding: 24px;
+      border: 1px solid #ded8ce;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(40, 30, 20, 0.04);
+    }
+
+    .today-card {
+      text-align: center;
+      background: #fffdf8;
+      border-color: #d8c8a8;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #88734f;
+      font-size: 14px;
+    }
+
+    .today-name {
+      margin: 0;
+      color: #473b2a;
+      font-size: 34px;
+      line-height: 1.5;
+    }
+
+    .today-description {
+      margin: 10px 0 0;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .next-person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e9e2d7;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .next-person strong {
+      color: #333;
+      font-size: 15px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 13px;
+      border: 1px solid #d7d1c8;
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+      color: #292929;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #9b835d;
+      box-shadow: 0 0 0 3px rgba(155, 131, 93, 0.12);
+    }
+
+    button {
+      padding: 11px 17px;
+      border: 1px solid #756044;
+      border-radius: 6px;
+      background: #756044;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: #5f4d36; }
+
+    button:focus-visible {
+      outline: 3px solid rgba(117, 96, 68, 0.3);
+      outline-offset: 2px;
+    }
+
+    .people-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .person-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid #eee9e1;
+      border-radius: 6px;
+      background: #fdfcf9;
+    }
+
+    .person-name {
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .remove-button {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-color: #d9bcbc;
+      background: #fff;
+      color: #a34b4b;
+      font-size: 12px;
+    }
+
+    .remove-button:hover {
+      background: #fbefef;
+    }
+
+    .empty-message {
+      margin: 0;
+      color: #888;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #888;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 12px; }
+      .card { padding: 19px; }
+      h1 { font-size: 24px; }
+      .today-name { font-size: 29px; }
+      .add-form { flex-direction: column; }
+      .add-form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>نوبت نوشیدنی</h1>
+      <p class="subtitle">هر روز یک نفر مسئول تهیه نوشیدنی است!</p>
+    </header>
+
+    <section class="card today-card" aria-live="polite">
+      <p class="eyebrow" id="today-date">مسئول نوشیدنی امروز</p>
+      <h2 class="today-name" id="today-name">—</h2>
+      <p class="today-description" id="today-description">
+        نوبت این شخص است که امروز نوشیدنی تهیه کند.
+      </p>
+
+      <div class="next-person">
+        <span>نفر بعدی</span>
+        <strong id="next-name">—</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">افزودن افراد</h2>
+      <form class="add-form" id="add-form">
+        <input
+          id="person-input"
+          type="text"
+          placeholder="نام شخص را وارد کنید..."
+          maxlength="50"
+          autocomplete="off"
+          aria-label="نام شخص"
+        >
+        <button type="submit">افزودن</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">لیست افراد</h2>
+      <ul class="people-list" id="people-list"></ul>
+      <p class="empty-message" id="empty-message" hidden>
+        هنوز کسی به لیست اضافه نشده است. نام افراد را از قسمت بالا وارد کنید.
+      </p>
+    </section>
+
+    <p class="footer">
+      اطلاعات برنامه در همین مرورگر ذخیره می‌شود و با بستن صفحه از بین نمی‌رود.
+    </p>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "drink-turn-app";
+
+    const elements = {
+      form: document.getElementById("add-form"),
+      input: document.getElementById("person-input"),
+      list: document.getElementById("people-list"),
+      emptyMessage: document.getElementById("empty-message"),
+      todayDate: document.getElementById("today-date"),
+      todayName: document.getElementById("today-name"),
+      todayDescription: document.getElementById("today-description"),
+      nextName: document.getElementById("next-name")
+    };
+
+    function getLocalDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function dateToUtcDay(dateKey) {
+      const [year, month, day] = dateKey.split("-").map(Number);
+      return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        if (
+          saved &&
+          Array.isArray(saved.people) &&
+          typeof saved.lastDate === "string" &&
+          Number.isInteger(saved.currentIndex)
+        ) {
+          return {
+            people: saved.people.filter(
+              name => typeof name === "string" && name.trim()
+            ),
+            currentIndex: saved.currentIndex,
+            lastDate: saved.lastDate
+          };
+        }
+      } catch (error) {
+        console.warn("Could not read saved data:", error);
+      }
+
+      return {
+        people: [],
+        currentIndex: 0,
+        lastDate: getLocalDateKey()
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function updateDay() {
+      const today = getLocalDateKey();
+      const elapsedDays = dateToUtcDay(today) - dateToUtcDay(state.lastDate);
+
+      if (elapsedDays > 0) {
+        state.currentIndex += elapsedDays;
+        state.lastDate = today;
+        saveState();
+      }
+
+      if (state.people.length > 0) {
+        state.currentIndex %= state.people.length;
+      } else {
+        state.currentIndex = 0;
+      }
+    }
+
+    function render() {
+      updateDay();
+
+      const people = state.people;
+      const hasPeople = people.length > 0;
+
+      elements.todayDate.textContent = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(new Date());
+
+      elements.todayName.textContent = hasPeople
+        ? `آقای ${people[state.currentIndex]}`
+        : "هنوز کسی ثبت نشده";
+
+      elements.todayDescription.textContent = hasPeople
+        ? "امروز نوبت این شخص است که نوشیدنی تهیه کند."
+        : "برای شروع، افراد را به لیست اضافه کنید.";
+
+      elements.nextName.textContent = hasPeople
+        ? `آقای ${people[(state.currentIndex + 1) % people.length]}`
+        : "—";
+
+      elements.list.innerHTML = "";
+      elements.emptyMessage.hidden = hasPeople;
+
+      people.forEach((person, index) => {
+        const item = document.createElement("li");
+        item.className = "person-item";
+
+        const name = document.createElement("span");
+        name.className = "person-name";
+        name.textContent = `${index + 1}. ${person}`;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-button";
+        removeButton.textContent = "حذف";
+        removeButton.setAttribute("aria-label", `حذف ${person}`);
+        removeButton.addEventListener("click", () => removePerson(index));
+
+        item.append(name, removeButton);
+        elements.list.appendChild(item);
+      });
+
+      saveState();
+    }
+
+    function addPerson(name) {
+      const normalizedName = name.trim();
+
+      if (!normalizedName) return;
+
+      if (state.people.some(
+        person => person.toLocaleLowerCase() === normalizedName.toLocaleLowerCase()
+      )) {
+        alert("این شخص قبلاً به لیست اضافه شده است.");
+        return;
+      }
+
+      state.people.push(normalizedName);
+      render();
+    }
+
+    function removePerson(index) {
+      const removedName = state.people[index];
+
+      if (!confirm(`آیا از حذف «${removedName}» مطمئن هستید؟`)) {
+        return;
+      }
+
+      state.people.splice(index, 1);
+
+      if (state.people.length === 0) {
+        state.currentIndex = 0;
+      } else if (index < state.currentIndex) {
+        state.currentIndex--;
+      } else if (state.currentIndex >= state.people.length) {
+        state.currentIndex = 0;
+      }
+
+      render();
+    }
+
+    elements.form.addEventListener("submit", event => {
+      event.preventDefault();
+      addPerson(elements.input.value);
+      elements.input.value = "";
+      elements.input.focus();
+    });
+
+    // Refresh the displayed turn if the page stays open across midnight.
+    setInterval(() => {
+      if (getLocalDateKey() !== state.lastDate) {
+        render();
+      }
+    }, 60 * 1000);
+
+    render();
+  </script>
+</body>
+</html>
