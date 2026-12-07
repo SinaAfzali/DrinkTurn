@@ -19,3 +19,19 @@ schema_paths = []
 [db.seed]
 enabled = false
 sql_paths = []
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000/**"]
+enable_signup = true
+minimum_password_length = 12
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "1m"
+
+[auth.rate_limit]
+email_sent = 10

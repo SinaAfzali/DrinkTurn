@@ -448,3 +448,70 @@ input:disabled {
   line-height: 1.6;
 }
 
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding-block: var(--space-8);
+  padding-inline: var(--space-4);
+}
+
+.auth-card {
+  display: grid;
+  width: min(100%, 30rem);
+  gap: var(--space-4);
+}
+
+.auth-card__brand {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.auth-title,
+.auth-description,
+.auth-footer {
+  margin: 0;
+}
+
+.auth-title {
+  margin-block-start: var(--space-2);
+  font-size: var(--font-size-2xl);
+  line-height: 1.25;
+}
+
+.auth-description {
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-2);
+}
+
+.auth-form__submit {
+  width: 100%;
+}
+
+.auth-message {
+  margin-block-start: var(--space-2);
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-block-start: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.auth-footer {
+  font-size: var(--font-size-sm);
+}
+
+.auth-links a,
+.auth-footer a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
