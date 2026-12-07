@@ -1,0 +1,69 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7faf7;
+  --foreground: #18241c;
+  --surface: #ffffff;
+  --surface-muted: #edf3ee;
+  --muted-foreground: #48584d;
+  --border: #cbd8ce;
+  --primary: #1f6244;
+  --primary-foreground: #ffffff;
+  --danger: #a12929;
+  --warning: #785000;
+  --success: #1d6845;
+  --focus-ring: #145fce;
+  --shadow-color: rgb(18 38 25 / 14%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111a15;
+  --foreground: #edf5ef;
+  --surface: #1b2920;
+  --surface-muted: #26372c;
+  --muted-foreground: #b4c4b8;
+  --border: #42564a;
+  --primary: #91cba5;
+  --primary-foreground: #102218;
+  --danger: #ffb4ab;
+  --warning: #f2cf84;
+  --success: #91d8aa;
+  --focus-ring: #8bbcff;
+  --shadow-color: rgb(0 0 0 / 38%);
+}
+
+:root {
+  --font-family-sans: Arial, Helvetica, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 9999px;
+  --elevation-1: 0 1px 3px var(--shadow-color);
+  --elevation-2: 0 8px 24px var(--shadow-color);
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --target-min: 2.75rem;
+}
