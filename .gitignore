@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# build output
+/build
+/dist
+/coverage
+
+# generated files
+next-env.d.ts
+*.tsbuildinfo
+
+# tooling
+.DS_Store
+*.pem
