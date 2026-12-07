@@ -515,3 +515,128 @@ input:disabled {
   color: var(--primary);
   text-underline-offset: 0.2em;
 }
+
+.setup-shell,
+.public-app-shell {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  width: min(52rem, calc(100% - 2 * var(--space-4)));
+  min-height: 100vh;
+  margin-inline: auto;
+  padding-block: var(--space-8);
+}
+
+.setup-header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.setup-header h1,
+.setup-header p,
+.setup-apps h2,
+.setup-app-card h3,
+.public-app-card h1,
+.public-app-card h2,
+.public-app-card p {
+  margin: 0;
+}
+
+.setup-header > p:last-child {
+  color: var(--muted-foreground);
+}
+
+.setup-card {
+  padding: var(--space-5);
+}
+
+.setup-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.setup-form > button {
+  justify-self: start;
+}
+
+.setup-apps {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.setup-app-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-app-card {
+  display: grid;
+  gap: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--surface);
+  box-shadow: var(--elevation-1);
+}
+
+.setup-app-card__details {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.setup-app-card__slug {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.share-link {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.share-link__url {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.public-app-card {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.public-app-card > header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.public-app-card > header > p:last-child {
+  color: var(--muted-foreground);
+}
+
+.public-schedule {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.public-schedule ol {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.public-schedule li {
+  padding-inline-start: var(--space-1);
+  line-height: 1.5;
+}
+
+@media (max-width: 30rem) {
+  .setup-app-card {
+    padding: var(--space-4);
+  }
+}
