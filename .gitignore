@@ -21,6 +21,9 @@
 next-env.d.ts
 *.tsbuildinfo
 
+# local Supabase state
+/supabase/.temp/
+
 # tooling
 .DS_Store
 *.pem
