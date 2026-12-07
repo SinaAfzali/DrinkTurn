@@ -225,6 +225,10 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      create_mini_app: {
+        Args: { p_name: string; p_slug: string };
+        Returns: Database["public"]["Tables"]["mini_apps"]["Row"];
+      };
       get_public_mini_app_current_by_slug: {
         Args: { p_slug: string };
         Returns: Json;
