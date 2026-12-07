@@ -224,6 +224,12 @@ export type Database = {
       }>;
     };
     Views: Record<string, never>;
+    Functions: {
+      get_public_mini_app_current_by_slug: {
+        Args: { p_slug: string };
+        Returns: Json;
+      };
+    };
     Enums: {
       participant_kind: "registered" | "local";
       cycle_status: "draft" | "active" | "completed" | "abandoned";
