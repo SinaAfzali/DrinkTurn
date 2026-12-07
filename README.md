@@ -1,6 +1,6 @@
 # DrinkTurn
 
-DrinkTurn is a multi-tenant turn-taking and rotation management application. The current repository foundation uses Next.js App Router, React, strict TypeScript, and Tailwind CSS.
+DrinkTurn is a multi-tenant turn-taking and rotation management application. The current repository foundation uses Next.js App Router, React, strict TypeScript, Tailwind CSS, and Vitest.
 
 ## Requirements
 
