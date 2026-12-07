@@ -229,7 +229,15 @@ export type Database = {
         Args: { p_name: string; p_slug: string };
         Returns: Database["public"]["Tables"]["mini_apps"]["Row"];
       };
+      set_mini_app_published: {
+        Args: { p_mini_app_id: string; p_published: boolean };
+        Returns: Database["public"]["Tables"]["mini_apps"]["Row"];
+      };
       get_public_mini_app_current_by_slug: {
+        Args: { p_slug: string };
+        Returns: Json;
+      };
+      get_public_mini_app_shell_by_slug: {
         Args: { p_slug: string };
         Returns: Json;
       };
