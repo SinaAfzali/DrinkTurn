@@ -59,6 +59,18 @@ export const englishMessages = {
   "auth.update.submit": "Update password",
   "auth.update.error":
     "The password could not be updated. Check the reset link and try again.",
+  "owner.navigation.label": "Owner navigation",
+  "owner.navigation.dashboard": "Dashboard",
+  "owner.navigation.setup": "Mini-app setup",
+  "owner.navigation.signOut": "Sign out",
+  "owner.dashboard.title": "Your dashboard",
+  "owner.dashboard.description":
+    "Manage your mini-apps and their public pages.",
+  "owner.dashboard.create": "Set up a mini-app",
+  "owner.dashboard.emptyTitle": "No mini-apps yet",
+  "owner.dashboard.emptyDescription":
+    "Create your first mini-app to start setting up a responsibility rotation.",
+  "owner.dashboard.openPublic": "Open public page",
   "miniApp.setup.title": "Set up your mini-app",
   "miniApp.setup.description":
     "Create a private workspace for your responsibility rotation.",

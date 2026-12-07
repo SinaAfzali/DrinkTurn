@@ -448,6 +448,11 @@ input:disabled {
   line-height: 1.6;
 }
 
+.home-shell__dashboard-link {
+  justify-self: start;
+  margin-block-start: var(--space-4);
+}
+
 .auth-shell {
   display: grid;
   min-height: 100vh;
@@ -637,6 +642,125 @@ input:disabled {
 
 @media (max-width: 30rem) {
   .setup-app-card {
+    padding: var(--space-4);
+  }
+}
+
+.owner-layout {
+  min-height: 100vh;
+}
+
+.owner-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) max(var(--space-4), calc((100vw - 64rem) / 2));
+  background: var(--surface);
+}
+
+.owner-header__brand {
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.owner-navigation,
+.owner-header__actions,
+.owner-dashboard-app__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.owner-header__actions form {
+  margin: 0;
+}
+
+.owner-content {
+  width: min(64rem, calc(100% - 2 * var(--space-4)));
+  margin-inline: auto;
+  padding-block: var(--space-8);
+}
+
+.owner-dashboard {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.owner-dashboard__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.owner-dashboard__header h1,
+.owner-dashboard__header p,
+.owner-dashboard-app h2,
+.owner-dashboard-app p {
+  margin: 0;
+}
+
+.owner-dashboard__header > div,
+.owner-dashboard-app > div:first-child {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.owner-dashboard__header p,
+.owner-dashboard-app__slug {
+  color: var(--muted-foreground);
+}
+
+.owner-dashboard__apps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-dashboard-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--surface);
+  box-shadow: var(--elevation-1);
+}
+
+.owner-dashboard-app__slug {
+  overflow-wrap: anywhere;
+}
+
+.owner-dashboard-app__actions a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 40rem) {
+  .owner-header {
+    align-items: start;
+    padding-inline: var(--space-4);
+  }
+
+  .owner-header__actions {
+    margin-inline-start: auto;
+  }
+
+  .owner-dashboard-app {
+    align-items: start;
     padding: var(--space-4);
   }
 }

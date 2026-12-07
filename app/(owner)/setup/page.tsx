@@ -1,12 +1,15 @@
-import { redirect } from "next/navigation";
-import { Button, Card, EmptyState, StatusMessage, TextField } from "@/ui/components";
+import {
+  Button,
+  Card,
+  EmptyState,
+  StatusMessage,
+  TextField,
+} from "@/ui/components";
 import { ShareLink } from "@/ui/components/share-link";
 import { t } from "@/ui/locales";
 import { getServerEnv } from "@/config/server-env";
-import {
-  listOwnedMiniAppsForCurrentUser,
-} from "@/infrastructure/supabase/mini-app-repository";
-import { getVerifiedUser } from "@/infrastructure/supabase/server";
+import { listOwnedMiniAppsForCurrentUser } from "@/infrastructure/supabase/mini-app-repository";
+
 import { createMiniAppAction, setMiniAppPublicationAction } from "./actions";
 
 type SetupPageProps = {
@@ -34,26 +37,30 @@ function setupErrorMessage(error?: string) {
 }
 
 export default async function SetupPage({ searchParams }: SetupPageProps) {
-  if (!(await getVerifiedUser())) redirect("/login?next=%2Fsetup");
-
   const [params, apps] = await Promise.all([
     searchParams,
     listOwnedMiniAppsForCurrentUser(),
   ]);
   const errorMessage = setupErrorMessage(params.error);
-  const created = params.created && apps.some((app) => app.slug === params.created);
+  const created =
+    params.created && apps.some((app) => app.slug === params.created);
   const { APP_BASE_URL } = getServerEnv();
 
   return (
     <main className="setup-shell">
       <header className="setup-header">
-        <p className="home-shell__brand">{t("app.brand")}</p>
         <h1>{t("miniApp.setup.title")}</h1>
         <p>{t("miniApp.setup.description")}</p>
       </header>
 
-      {errorMessage ? <StatusMessage tone="error">{errorMessage}</StatusMessage> : null}
-      {created ? <StatusMessage tone="success">{t("miniApp.setup.created")}</StatusMessage> : null}
+      {errorMessage ? (
+        <StatusMessage tone="error">{errorMessage}</StatusMessage>
+      ) : null}
+      {created ? (
+        <StatusMessage tone="success">
+          {t("miniApp.setup.created")}
+        </StatusMessage>
+      ) : null}
 
       <Card className="setup-card">
         <form action={createMiniAppAction} className="setup-form">
@@ -80,19 +87,32 @@ export default async function SetupPage({ searchParams }: SetupPageProps) {
           <ul className="setup-app-list">
             {apps.map((app) => {
               const published = app.publishedAt !== null;
-              const publicUrl = new URL(`/${app.slug}`, APP_BASE_URL).toString();
+              const publicUrl = new URL(
+                `/${app.slug}`,
+                APP_BASE_URL,
+              ).toString();
               return (
                 <li className="setup-app-card" key={app.id}>
                   <div className="setup-app-card__details">
                     <h3>{app.name}</h3>
                     <p className="setup-app-card__slug">/{app.slug}</p>
-                    <p>{published ? t("miniApp.setup.published") : t("miniApp.setup.unpublished")}</p>
+                    <p>
+                      {published
+                        ? t("miniApp.setup.published")
+                        : t("miniApp.setup.unpublished")}
+                    </p>
                   </div>
                   <form action={setMiniAppPublicationAction}>
                     <input name="miniAppId" type="hidden" value={app.id} />
-                    <input name="published" type="hidden" value={String(!published)} />
+                    <input
+                      name="published"
+                      type="hidden"
+                      value={String(!published)}
+                    />
                     <Button type="submit" variant="secondary">
-                      {published ? t("miniApp.setup.unpublish") : t("miniApp.setup.publish")}
+                      {published
+                        ? t("miniApp.setup.unpublish")
+                        : t("miniApp.setup.publish")}
                     </Button>
                   </form>
                   {published ? <ShareLink url={publicUrl} /> : null}

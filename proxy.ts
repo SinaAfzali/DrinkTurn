@@ -6,6 +6,7 @@ import type { Database } from "@/infrastructure/supabase/database.types";
 
 const protectedPrefixes = [
   "/dashboard",
+  "/setup",
   "/settings",
   "/participants",
   "/cycles",
@@ -67,6 +68,7 @@ export const config = {
     "/forgot-password",
     "/update-password",
     "/dashboard/:path*",
+    "/setup/:path*",
     "/settings/:path*",
     "/participants/:path*",
     "/cycles/:path*",
