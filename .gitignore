@@ -12,6 +12,11 @@
 /dist
 /coverage
 
+# local environment
+.env
+.env.*
+!.env.example
+
 # generated files
 next-env.d.ts
 *.tsbuildinfo
